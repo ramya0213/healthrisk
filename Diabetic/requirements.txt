@@ -1,0 +1,16 @@
+Flask
+h5py
+imutils
+Keras
+numba
+numpy
+opencv-contrib-python
+opencv-python
+pandas
+Pillow
+scikit-learn
+scipy
+tensorflow
+tqdm
+Werkzeug
+gevent

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ detail.title }} • CardioVista</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap');
+
+        :root {
+            --gradient-primary: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            --text-primary: #1a202c;
+            --text-secondary: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            min-height: 100vh;
+            padding: 24px 16px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-4px);
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .icon {
+            font-size: 72px;
+            margin-bottom: 16px;
+            display: inline-block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .content {
+            color: var(--text-primary);
+            line-height: 1.8;
+        }
+
+        .content h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 24px;
+            margin-top: 32px;
+        }
+
+        .content h3:first-child {
+            margin-top: 0;
+        }
+
+        .content h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #2563eb;
+            margin-top: 32px;
+            margin-bottom: 16px;
+            padding-left: 16px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .content ul {
+            list-style: none;
+            padding: 0;
+            margin: 16px 0;
+        }
+
+        .content li {
+            padding: 12px 0 12px 32px;
+            position: relative;
+            color: var(--text-primary);
+        }
+
+        .content li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .content strong {
+            color: #1e40af;
+            font-weight: 600;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left: 4px solid #2563eb;
+            padding: 20px 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+
+        .tip-box h4 {
+            border: none;
+            padding: 0;
+            margin: 0 0 12px 0;
+        }
+
+        @media (max-width: 768px) {
+            .content-card {
+                padding: 32px 24px;
+            }
+
+            .title {
+                font-size: 28px;
+            }
+
+            .content h3 {
+                font-size: 24px;
+            }
+
+            .content h4 {
+                font-size: 18px;
+            }
+
+            .icon {
+                font-size: 56px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a href="javascript:history.back()" class="back-button">
+            ← Back to Results
+        </a>
+
+        <div class="content-card">
+            <div class="header">
+                <div class="icon">{{ detail.icon }}</div>
+                <h1 class="title">{{ detail.title }}</h1>
+            </div>
+
+            <div class="content">
+                {{ detail.content | safe }}
+
+                <div class="tip-box">
+                    <h4>💡 Remember</h4>
+                    <p>Always consult with your healthcare provider before making significant changes to your diet,
+                        exercise routine, or lifestyle. These recommendations are general guidelines and should be
+                        personalized to your specific health needs.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

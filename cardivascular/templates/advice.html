@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardioVista • Health Advice</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap');
+
+        :root {
+            --gradient-primary: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            --gradient-success: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-warning: linear-gradient(135deg, #fee140 0%, #fa709a 100%);
+            --gradient-danger: linear-gradient(135deg, #fa709a 0%, #f5576c 100%);
+            --text-primary: #1a202c;
+            --text-secondary: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            min-height: 100vh;
+            padding: 24px 16px;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 44px;
+            height: 44px;
+            margin: 0 auto 12px;
+            border-radius: 12px;
+            background: conic-gradient(from 180deg, #667eea, #764ba2, #f093fb, #f5576c, #667eea);
+            animation: rotate 8s linear infinite;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        @keyframes rotate {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .level-1,
+        .level-2 {
+            background: var(--gradient-success);
+            color: white;
+        }
+
+        .level-3 {
+            background: var(--gradient-warning);
+            color: white;
+        }
+
+        .level-4,
+        .level-5 {
+            background: var(--gradient-danger);
+            color: white;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(20px);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .advice-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .advice-item {
+            background: rgba(102, 126, 234, 0.05);
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border-left: 3px solid #667eea;
+            transition: all 0.3s ease;
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .advice-item:hover {
+            background: rgba(102, 126, 234, 0.12);
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+
+        .advice-item strong {
+            color: #667eea;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .advice-item p {
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, rgba(245, 87, 108, 0.1) 0%, rgba(250, 112, 154, 0.1) 100%);
+            border: 2px solid rgba(245, 87, 108, 0.3);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .warning-box h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #f5576c;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .warning-box p {
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .info-box h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn.primary {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.35);
+        }
+
+        .btn.primary:hover {
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.45);
+        }
+
+        /* Recommendations Sections */
+        .food-recommendations {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .food-column {
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .food-subtitle {
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .food-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .food-list li {
+            padding: 10px 0 10px 28px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            position: relative;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .food-list li:last-child {
+            border-bottom: none;
+        }
+
+        .food-list.recommended li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .food-list.avoid li:before {
+            content: "✗";
+            position: absolute;
+            left: 0;
+            color: #ef4444;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .lifestyle-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .lifestyle-card {
+            background: white;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            border-radius: 14px;
+            padding: 20px;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lifestyle-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lifestyle-card:hover {
+            transform: translateY(-4px);
+            border-color: #667eea;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.2);
+        }
+
+        .lifestyle-card:hover:before {
+            opacity: 1;
+        }
+
+        .lifestyle-icon {
+            font-size: 36px;
+            line-height: 1;
+        }
+
+        .lifestyle-content {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .lifestyle-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .lifestyle-summary {
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .lifestyle-category {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            padding: 4px 10px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .know-more {
+            font-size: 13px;
+            font-weight: 600;
+            color: #667eea;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .lifestyle-card:hover .know-more {
+            transform: translateX(4px);
+        }
+
+        @media (max-width: 640px) {
+            .title {
+                font-size: 28px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .food-recommendations,
+            .lifestyle-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo"></div>
+            <h1 class="title">Health Advice</h1>
+            <p class="subtitle">Personalized recommendations based on your risk level</p>
+            <div class="level-badge level-{{ level }}">Risk Level {{ level }}</div>
+        </div>
+
+        <div class="card">
+            {% if level == 1 %}
+            <div class="info-box">
+                <h3>✅ Excellent Health Status</h3>
+                <p>Your cardiovascular risk is very low. Keep up the great work maintaining your healthy lifestyle!</p>
+            </div>
+
+            <h2 class="section-title">Maintenance Recommendations</h2>
+            <ul class="advice-list">
+                <a href="/recommendation/exercise/{{ level }}" class="advice-item">
+                    <strong>Regular Exercise</strong>
+                    <p>Continue with at least 150 minutes of moderate aerobic activity or 75 minutes of vigorous
+                        activity per week.</p>
+                </a>
+                <a href="/recommendation/diet/{{ level }}" class="advice-item">
+                    <strong>Balanced Diet</strong>
+                    <p>Maintain a heart-healthy diet rich in fruits, vegetables, whole grains, and lean proteins.</p>
+                </a>
+                <a href="/recommendation/checkups/{{ level }}" class="advice-item">
+                    <strong>Annual Check-ups</strong>
+                    <p>Schedule regular health screenings to monitor your cardiovascular health.</p>
+                </a>
+                <a href="/recommendation/stress/{{ level }}" class="advice-item">
+                    <strong>Stress Management</strong>
+                    <p>Practice relaxation techniques like meditation, yoga, or deep breathing exercises.</p>
+                </a>
+            </ul>
+
+            {% elif level == 2 %}
+            <div class="info-box">
+                <h3>✓ Good Health Status</h3>
+                <p>Your cardiovascular risk is low, but there's room for improvement. Focus on prevention.</p>
+            </div>
+
+            <h2 class="section-title">Prevention Recommendations</h2>
+            <ul class="advice-list">
+                <a href="/recommendation/exercise/{{ level }}" class="advice-item">
+                    <strong>Increase Physical Activity</strong>
+                    <p>Aim for 30-60 minutes of moderate exercise most days of the week.</p>
+                </a>
+                <a href="/recommendation/checkups/{{ level }}" class="advice-item">
+                    <strong>Monitor Blood Pressure</strong>
+                    <p>Check your blood pressure regularly and keep it below 120/80 mmHg.</p>
+                </a>
+                <a href="/recommendation/diet/{{ level }}" class="advice-item">
+                    <strong>Healthy Weight</strong>
+                    <p>Maintain a healthy BMI (18.5-24.9) through balanced diet and exercise.</p>
+                </a>
+                <a href="/recommendation/diet/{{ level }}" class="advice-item">
+                    <strong>Limit Sodium</strong>
+                    <p>Reduce salt intake to less than 2,300mg per day (about 1 teaspoon).</p>
+                </a>
+            </ul>
+
+            {% elif level == 3 %}
+            <div class="warning-box">
+                <h3>⚠️ Moderate Risk Detected</h3>
+                <p>Your cardiovascular risk is moderate. Consider consulting with a healthcare professional for
+                    personalized guidance.</p>
+            </div>
+
+            <h2 class="section-title">Important Actions</h2>
+            <ul class="advice-list">
+                <a href="/recommendation/checkups/{{ level }}" class="advice-item">
+                    <strong>Medical Consultation</strong>
+                    <p>Schedule an appointment with your doctor for a comprehensive cardiovascular evaluation.</p>
+                </a>
+                <a href="/recommendation/checkups/{{ level }}" class="advice-item">
+                    <strong>Cholesterol Management</strong>
+                    <p>Get your cholesterol levels checked and discuss treatment options if needed.</p>
+                </a>
+                <a href="/recommendation/diet/{{ level }}" class="advice-item">
+                    <strong>Lifestyle Changes</strong>
+                    <p>Implement immediate dietary changes: reduce saturated fats, increase fiber intake.</p>
+                </a>
+                <a href="/recommendation/checkups/{{ level }}" class="advice-item">
+                    <strong>Regular Monitoring</strong>
+                    <p>Track your blood pressure, weight, and other vital signs weekly.</p>
+                </a>
+                <a href="/recommendation/smoking/{{ level }}" class="advice-item">
+                    <strong>Quit Smoking</strong>
+                    <p>If you smoke, seek help to quit immediately. Smoking significantly increases cardiovascular risk.
+                    </p>
+                </a>
+            </ul>
+
+            {% elif level >= 4 %}
+            <div class="warning-box">
+                <h3>🚨 High Risk - Immediate Action Required</h3>
+                <p>Your cardiovascular risk is elevated. We strongly recommend consulting with a cardiologist as soon as
+                    possible.</p>
+            </div>
+
+            <h2 class="section-title">Urgent Recommendations</h2>
+            <ul class="advice-list">
+                <a href="/recommendation/checkups/{{ level }}" class="advice-item">
+                    <strong>See a Cardiologist</strong>
+                    <p>Schedule an appointment with a cardiologist immediately for comprehensive evaluation and
+                        treatment plan.</p>
+                </a>
+                <a href="/recommendation/checkups/{{ level }}" class="advice-item">
+                    <strong>Medication Review</strong>
+                    <p>Discuss with your doctor about medications to manage blood pressure, cholesterol, or other risk
+                        factors.</p>
+                </a>
+                <a href="/recommendation/checkups/{{ level }}" class="advice-item">
+                    <strong>Emergency Awareness</strong>
+                    <p>Learn the warning signs of heart attack and stroke. Call emergency services if you experience
+                        symptoms.</p>
+                </a>
+                <a href="/recommendation/exercise/{{ level }}" class="advice-item">
+                    <strong>Strict Lifestyle Modifications</strong>
+                    <p>Follow a cardiac rehabilitation program if recommended by your healthcare provider.</p>
+                </a>
+                <a href="/recommendation/checkups/{{ level }}" class="advice-item">
+                    <strong>Close Monitoring</strong>
+                    <p>Regular follow-ups with your healthcare team to track progress and adjust treatment.</p>
+                </a>
+            </ul>
+            {% endif %}
+        </div>
+
+        <!-- Food Recommendations Section -->
+        <div class="card">
+            <h2 class="section-title">🍎 Food Recommendations</h2>
+
+            <div class="food-recommendations">
+                <div class="food-column">
+                    <h4 class="food-subtitle">✅ Recommended Foods</h4>
+                    <ul class="food-list recommended">
+                        {% for food in recommendations.food.recommended %}
+                        <li>{{ food }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="food-column">
+                    <h4 class="food-subtitle">❌ Foods to Avoid</h4>
+                    <ul class="food-list avoid">
+                        {% for food in recommendations.food.avoid %}
+                        <li>{{ food }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lifestyle Recommendations Section -->
+        <div class="card">
+            <h2 class="section-title">💪 Lifestyle Recommendations</h2>
+
+            <div class="lifestyle-grid">
+                {% for rec in recommendations.lifestyle %}
+                <a href="/recommendation/{{ rec.id }}/{{ level }}" class="lifestyle-card">
+                    <div class="lifestyle-icon">{{ rec.icon }}</div>
+                    <div class="lifestyle-content">
+                        <h4 class="lifestyle-title">{{ rec.title }}</h4>
+                        <p class="lifestyle-summary">{{ rec.summary }}</p>
+                        <span class="lifestyle-category">{{ rec.category }}</span>
+                    </div>
+                    <div class="know-more">
+                        Know More →
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="info-box" style="margin-top: 0;">
+                <h3>📋 General Tips for Heart Health</h3>
+                <p>Eat a Mediterranean-style diet, stay hydrated, get 7-9 hours of sleep, manage stress, limit alcohol,
+                    and avoid tobacco. Small changes can make a big difference!</p>
+            </div>
+
+            <div class="actions">
+                <a href="/" class="btn">← New Analysis</a>
+                <a href="https://www.heart.org" target="_blank" class="btn primary">Learn More</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
